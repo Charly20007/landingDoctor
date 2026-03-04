@@ -1,26 +1,165 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+  --color-secondary: hsl(var(--secondary));
+  --color-accent: hsl(var(--accent));
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+  --color-card: hsl(var(--card));
+  --color-border: hsl(var(--border));
+  --font-serif: var(--font-cormorant), serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: 210 40% 98%;
+  /* Ice White */
+  --foreground: 215 60% 12%;
+  /* Deep Navy */
+  --primary: 215 80% 20%;
+  /* Primary Navy from Logo */
+  --primary-foreground: 210 40% 98%;
+  --secondary: 195 90% 45%;
+  /* Cyan from Logo */
+  --accent: 210 100% 35%;
+  /* Medium Blue from Logo */
+  --muted: 210 30% 94%;
+  --muted-foreground: 215 20% 45%;
+  --card: 0 0% 100%;
+  --border: 210 30% 90%;
+}
+
+.dark {
+  --background: 215 60% 6%;
+  /* Deep Navy Black */
+  --foreground: 210 40% 95%;
+  /* Soft Ice White */
+  --primary: 195 90% 60%;
+  /* Cyan for pop in dark mode */
+  --primary-foreground: 215 60% 6%;
+  --muted: 215 30% 12%;
+  --muted-foreground: 215 15% 65%;
+  --card: 215 60% 8%;
+  --border: 215 40% 15%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.8s ease, color 0.8s ease;
+}
+
+/* Premium Medical Styles */
+.organic-card {
+  border-radius: 3rem;
+  background: color-mix(in srgb, hsl(var(--card)), transparent 20%);
+  backdrop-filter: blur(12px);
+  border: 1px solid hsl(var(--border) / 0.5);
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.03);
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.organic-card:hover {
+  border-color: hsl(var(--secondary) / 0.4);
+  box-shadow: 0 20px 40px -10px hsla(var(--primary) / 0.08);
+}
+
+.glass-nav {
+  background: color-mix(in srgb, hsl(var(--background)), transparent 15%);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid hsl(var(--border) / 0.3);
+}
+
+.bento-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 1.5rem;
+}
+
+.bento-item {
+  position: relative;
+  overflow: hidden;
+  border-radius: 2.5rem;
+  border: 1px solid hsl(var(--border) / 0.3);
+  transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.bento-item-card {
+  background: hsl(var(--card));
+}
+
+.soft-glow {
+  filter: blur(80px);
+  opacity: 0.15;
+}
+
+.serif-display {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+/* Animations */
+.fade-in-soft {
+  animation: fadeIn 1.2s cubic-bezier(0.2, 0, 0.2, 1) forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.image-mask {
+  mask-image: radial-gradient(circle, black 50%, transparent 100%);
+}
+
+/* V5: Formal Minimalist Utilities */
+.pristine-bg {
+  background-color: hsl(var(--background));
+  background-image:
+    linear-gradient(hsl(var(--foreground) / 0.02) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--foreground) / 0.02) 1px, transparent 1px);
+  background-size: 100px 100px;
+}
+
+.formal-border {
+  border: 1px solid hsl(var(--border) / 0.6);
+}
+
+.soft-shadow {
+  box-shadow: 0 10px 40px -15px rgba(0, 0, 0, 0.05);
+}
+
+.section-spacing {
+  padding-top: 10rem;
+  padding-bottom: 10rem;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.image-frame {
+  border: 12px solid white;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.08);
+  border-radius: 0.5rem;
+}
+
+/* Refined Serif */
+.serif-heading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.02em;
 }
